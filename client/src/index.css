@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Playfair Display', serif;
+
+  /* Dark Mystical Theme */
+  --background: 240 10% 4%;
+  --foreground: 280 20% 90%;
+  
+  --primary: 280 60% 60%;
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 260 30% 20%;
+  --secondary-foreground: 280 20% 90%;
+  
+  --muted: 240 10% 10%;
+  --muted-foreground: 260 10% 60%;
+  
+  --accent: 300 50% 50%;
+  --accent-foreground: 0 0% 100%;
+  
+  --destructive: 0 60% 40%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 260 20% 15%;
+  --input: 260 20% 15%;
+  --ring: 280 60% 60%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    overflow: hidden; /* Prevent scrolling for full screen canvas */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom animation classes */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px 5px rgba(180, 100, 255, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 40px 10px rgba(180, 100, 255, 0.5);
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
